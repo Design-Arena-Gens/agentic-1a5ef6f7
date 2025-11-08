@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dvapara Yuga World Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Dvapara Yuga World Map</h1>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search places (e.g., Dwarka, Hastinapura)" />
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+  <main>
+    <div id="map"></div>
+    <aside id="sidebar">
+      <h2>Places</h2>
+      <ul id="places"></ul>
+    </aside>
+  </main>
+  <footer>
+    <p>Dataset: selected places associated with the Dvapara Yuga. Map data (c) OpenStreetMap contributors.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const map = L.map('map', { worldCopyJump: true }).setView([22.5, 78.5], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    const placesList = document.getElementById('places');
+    const searchInput = document.getElementById('search');
+    const resetBtn = document.getElementById('reset');
+
+    let geojsonLayer = null;
+    let allFeatures = [];
+
+    function renderList(features) {
+      placesList.innerHTML = '';
+      features.forEach((f, idx) => {
+        const li = document.createElement('li');
+        li.textContent = `${f.properties.name} - ${f.properties.modernCountry || 'Unknown'}`;
+        li.addEventListener('click', () => {
+          const [lng, lat] = f.geometry.coordinates;
+          map.setView([lat, lng], 8);
+        });
+        placesList.appendChild(li);
+      });
+    }
+
+    fetch('/geo/dvapara.geojson')
+      .then(r => r.json())
+      .then(data => {
+        allFeatures = data.features || [];
+        geojsonLayer = L.geoJSON(data, {
+          onEachFeature: (feature, layer) => {
+            const p = feature.properties || {};
+            const html = `
+              <div class="popup">
+                <strong>${p.name || 'Unknown'}</strong><br/>
+                <span>Modern Country: ${p.modernCountry || 'Unknown'}</span><br/>
+                ${p.description ? `<small>${p.description}</small>` : ''}
+              </div>
+            `;
+            layer.bindPopup(html);
+          }
+        }).addTo(map);
+        renderList(allFeatures);
+        try {
+          const group = L.featureGroup(geojsonLayer.getLayers());
+          map.fitBounds(group.getBounds().pad(0.25));
+        } catch (_) {}
+      });
+
+    function filterFeatures(query) {
+      const q = query.trim().toLowerCase();
+      if (!geojsonLayer) return;
+      geojsonLayer.clearLayers();
+      const filtered = allFeatures.filter(f => {
+        const { name = '', modernCountry = '', altNames = '' } = f.properties || {};
+        return name.toLowerCase().includes(q)
+          || modernCountry.toLowerCase().includes(q)
+          || altNames.toLowerCase().includes(q);
+      });
+      geojsonLayer.addData({ type: 'FeatureCollection', features: filtered });
+      renderList(filtered);
+      if (filtered.length > 0) {
+        const [lng, lat] = filtered[0].geometry.coordinates;
+        map.setView([lat, lng], 6);
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => filterFeatures(e.target.value));
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterFeatures('');
+      if (geojsonLayer) {
+        try {
+          const group = L.featureGroup(geojsonLayer.getLayers());
+          map.fitBounds(group.getBounds().pad(0.25));
+        } catch (_) {
+          map.setView([22.5, 78.5], 4);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

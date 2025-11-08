@@ -1,0 +1,126 @@
+{
+  "type": "FeatureCollection",
+  "name": "DvaparaYugaPlaces",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dwarka",
+        "altNames": "Dvaraka, Dwaraka",
+        "modernCountry": "India",
+        "description": "Traditional capital of Krishna; located in present-day Gujarat (Okhamandal/Dwarka)."
+      },
+      "geometry": { "type": "Point", "coordinates": [69.087, 22.238] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mathura",
+        "altNames": "Madhura",
+        "modernCountry": "India",
+        "description": "Birthplace of Krishna; on the Yamuna river in Uttar Pradesh."
+      },
+      "geometry": { "type": "Point", "coordinates": [77.673, 27.492] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hastinapura",
+        "altNames": "Hastinapur",
+        "modernCountry": "India",
+        "description": "Capital of the Kuru kingdom; near present-day Meerut, Uttar Pradesh."
+      },
+      "geometry": { "type": "Point", "coordinates": [77.997, 29.159] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Indraprastha",
+        "altNames": "Indrapat, Indrapatna",
+        "modernCountry": "India",
+        "description": "Capital founded by the Pandavas; associated with the Delhi region (Purana Qila area)."
+      },
+      "geometry": { "type": "Point", "coordinates": [77.242, 28.617] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kurukshetra",
+        "altNames": "Dharmakshetra",
+        "modernCountry": "India",
+        "description": "Battlefield of the Mahabharata; in present-day Haryana."
+      },
+      "geometry": { "type": "Point", "coordinates": [76.828, 29.969] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kashi (Varanasi)",
+        "altNames": "Banaras, Benares",
+        "modernCountry": "India",
+        "description": "Ancient city on the Ganges; major cultural center."
+      },
+      "geometry": { "type": "Point", "coordinates": [83.007, 25.317] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ujjayini",
+        "altNames": "Ujjain, Avanti",
+        "modernCountry": "India",
+        "description": "Ancient city of Avanti; present-day Ujjain, Madhya Pradesh."
+      },
+      "geometry": { "type": "Point", "coordinates": [75.787, 23.176] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dwarka (Submerged Site)",
+        "altNames": "Underwater Dvaraka",
+        "modernCountry": "India",
+        "description": "Archaeological underwater site off Dwarka coast (approximate)."
+      },
+      "geometry": { "type": "Point", "coordinates": [69.09, 22.27] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dwaraka (Bet Island)",
+        "altNames": "Bet Dwarka, Shankhodhar",
+        "modernCountry": "India",
+        "description": "Island near Okha associated with Krishna legends."
+      },
+      "geometry": { "type": "Point", "coordinates": [69.206, 22.478] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pataliputra (early Magadha)",
+        "altNames": "Pataligrama",
+        "modernCountry": "India",
+        "description": "Region of Magadha; later Pataliputra/Patna (approximate for late Vedic/early historic context)."
+      },
+      "geometry": { "type": "Point", "coordinates": [85.141, 25.594] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dwarvati (ancient name ref)",
+        "altNames": "Dvaravati",
+        "modernCountry": "India",
+        "description": "Ancient name reference linked to Dwarka traditions (approximate)."
+      },
+      "geometry": { "type": "Point", "coordinates": [69.1, 22.25] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Prayaga",
+        "altNames": "Prayagraj, Allahabad",
+        "modernCountry": "India",
+        "description": "Confluence of Ganga and Yamuna; major pilgrimage site."
+      },
+      "geometry": { "type": "Point", "coordinates": [81.846, 25.435] }
+    }
+  ]
+}

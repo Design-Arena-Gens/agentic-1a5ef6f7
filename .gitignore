@@ -915,3 +915,6 @@ config/database.yml
 *.zip
 
 # ===== END =====
+ 
+# Exceptions (ensure deployment config is tracked)
+!vercel.json
